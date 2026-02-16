@@ -1,0 +1,14 @@
+version: '3'
+services:
+  web:
+    image: richarvey/nginx-php-fpm:latest
+    container_name: nginx-php-demo
+    restart: always
+    ports:
+      - "8080:80"
+    volumes:
+      - ./site1:/var/www/html/site1
+      - ./site2:/var/www/html/site2
+      - ./conf/domains.conf:/etc/nginx/conf.d/domains.conf
+    environment:
+      - ENABLE_PHP_ERROR_LOGS=1

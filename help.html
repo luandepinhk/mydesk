@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>MyDesk 远程桌面操作说明</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: -apple-system,Segoe UI,Arial,"Microsoft Yahei",sans-serif; margin: 24px; line-height: 1.6; color: #222; }
+    h1 { font-size: 22px; margin-bottom: 8px; }
+    h2 { font-size: 18px; margin-top: 24px; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin: 12px 0; background: #fafafa; }
+    code { background: #f0f0f0; padding: 2px 6px; border-radius: 4px; }
+    ul { margin: 8px 0 8px 18px; }
+    li { margin: 4px 0; }
+    .note { color: #555; }
+  </style>
+  <meta name="description" content="MyDesk 使用指南：香港被控端、深圳主控端、局域网直连、中转加速、文件传输、断开连接、开机自启。">
+</head>
+<body>
+  <h1>MyDesk 远程桌面操作说明</h1>
+  <p class="note">本页面涵盖两地（深圳/香港）互连、局域网直连、互联网中转、UDP 加速、文件传输、断开连接与开机自启等常用操作。</p>
+
+  <div class="card">
+    <h2>界面截图与按钮说明</h2>
+    <p>以下截图展示主窗口各控件位置与功能：</p>
+    <p>
+      <img src="MainWindow.png" alt="MyDesk 主界面截图" style="max-width:100%; border:1px solid #ddd; border-radius:6px;">
+    </p>
+    <ul>
+      <li><strong>Relay Server IP：</strong>顶部文本框，填写中转服务器的公网 IP（用于跨网连接与 UDP 加速）。右侧 <strong>Run at Startup</strong> 勾选开机自启。</li>
+      <li><strong>Share Screen (Server)：</strong>被控端设置页，含两部分：
+        <ul>
+          <li><em>Start Listening (Port 12345)：</em>局域网直连的监听按钮。</li>
+          <li><em>Internet Connection (Relay)：</em>中转注册区域，包含 <strong>My ID</strong>（设备标识）、<strong>Auto Connect</strong>（自动注册）与 <strong>Register ID</strong>（注册按钮）。</li>
+        </ul>
+      </li>
+      <li><strong>Remote Control (Client)：</strong>主控端设置页，含两部分：
+        <ul>
+          <li><em>Target：</em>直连 IP 输入框（用于同局域网）。</li>
+          <li><em>OR ID：</em>可编辑下拉框，填写或选择目标设备 ID（用于跨网）。</li>
+          <li><em>Connect：</em>发起连接按钮；<em>Disconnect：</em>断开当前会话。</li>
+        </ul>
+      </li>
+      <li><strong>File Transfer：</strong>文件传输页面，支持通过 IP 或 ID 进行列表浏览与下载。</li>
+      <li><strong>屏幕显示区域：</strong>窗口下方的大区域用于显示远端桌面，可直接控制鼠标与键盘。</li>
+    </ul>
+    <p class="note">如当前目录下没有 <code>MainWindow.png</code>，请将软件截图保存为此文件名并放在 <code>f:/QT/mydesk/</code>，本页面将自动显示。</p>
+  </div>
+
+  <div class="card">
+    <h2>一、角色与术语</h2>
+    <ul>
+      <li>被控端（Server）：显示被远程控制的电脑（示例：香港电脑）。</li>
+      <li>主控端（Client）：操作他人电脑的电脑（示例：深圳电脑）。</li>
+      <li>Relay（中转/Bridge）：有公网 IP 的服务器，用于跨网连接与 UDP 加速。</li>
+      <li>ID：在中转中标识一台电脑的字符串，如 <code>HK-OFFICE</code>、<code>SZ-PC2</code>。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>二、准备工作</h2>
+    <ul>
+      <li>准备一台有公网 IP 的服务器作为 Relay（端口默认 <code>8888</code>）。</li>
+      <li>在两台电脑上运行 MyDesk，保持网络畅通。</li>
+      <li>香港电脑为被控端，深圳电脑为主控端（也支持深圳 ↔ 深圳）。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>三、香港电脑（被控端/Server）操作</h2>
+    <ol>
+      <li>在窗口顶部勾选 <strong>Run at Startup</strong>（开机自启）。</li>
+      <li>在顶部 <strong>Relay Server IP</strong> 填入中转服务器 IP（如 <code>1.2.3.4</code>）。</li>
+      <li>切换到 <strong>Share Screen (Server)</strong> 标签页。</li>
+      <li>在 <strong>Internet Connection (Relay)</strong> 区域：
+        <ul>
+          <li><strong>My ID</strong> 输入一个标识，如 <code>HK-OFFICE</code>。</li>
+          <li>可勾选 <strong>Auto Connect</strong>（启动自动注册）。</li>
+          <li>点击 <strong>Register ID</strong> 完成注册。</li>
+        </ul>
+      </li>
+      <li>若局域网直连，点击 <strong>Start Listening (Port 12345)</strong> 开始监听。</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>四、深圳电脑（主控端/Client）操作</h2>
+    <ol>
+      <li>切换到 <strong>Remote Control (Client)</strong> 标签页。</li>
+      <li>选择连接方式：
+        <ul>
+          <li><strong>局域网直连：</strong>在 <strong>Target</strong> 输入被控端 IP（如 <code>192.168.1.10</code>）。</li>
+          <li><strong>互联网中转：</strong>在 <strong>OR ID</strong> 下拉框输入/选择目标 ID（如 <code>HK-OFFICE</code>、<code>SZ-PC2</code>）。</li>
+        </ul>
+      </li>
+      <li>点击 <strong>Connect</strong>，成功后屏幕区域将显示远端桌面。</li>
+      <li>需要断开时，点击 <strong>Disconnect</strong>。</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>五、深圳 ↔ 深圳 互连</h2>
+    <ul>
+      <li>两台深圳电脑均可在 <strong>Share Screen (Server)</strong> 注册到同一个 Relay。</li>
+      <li>在主控端 <strong>OR ID</strong> 下拉框选择对方 ID（如 <code>SZ-PC2</code>），点击 <strong>Connect</strong>。</li>
+      <li>支持双向互控：反向时在另一台电脑重复同样步骤即可。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>六、文件传输</h2>
+    <ul>
+      <li>切换到 <strong>File Transfer</strong> 标签页。</li>
+      <li>服务器端注册（或直连监听）后，客户端选择目标 ID 或 IP，点击连接，即可进行文件列表浏览与下载。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>七、技巧与说明</h2>
+    <ul>
+      <li><strong>OR ID 下拉框：</strong>可编辑，历史自动保存，首次启动将预置示例 <code>SZ-PC1</code>、<code>SZ-PC2</code>、<code>HK-OFFICE</code>。</li>
+      <li><strong>UDP 加速：</strong>通过 Relay 自动启用，保证画面更流畅。</li>
+      <li><strong>开机自启：</strong>勾选 <strong>Run at Startup</strong> 后，香港被控端会自动上线。</li>
+      <li><strong>无法编译覆盖：</strong>若提示无法覆盖 <code>mydesk.exe</code>，请先关闭正在运行的程序后再编译。</li>
+    </ul>
+  </div>
+
+  <p class="note">如需将本说明页集成到菜单中打开，或添加截图，请告知我继续完善。</p>
+</body>
+</html>
